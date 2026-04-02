@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Principal's Message – Verdant Valley International School</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+            color: #1f2937;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Merriweather', serif; }
+
+        /* ── Navbar ── */
+        .navbar {
+            background-color: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #d1fae5;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .nav-inner {
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            height: 5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        .nav-logo {
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #047857;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        .nav-logo i { font-size: 1.5rem; }
+        .nav-brand-name { font-weight: 700; font-size: 1.1rem; color: #064e3b; line-height: 1; }
+        .nav-brand-sub  { font-size: 0.7rem; color: #059669; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            border: 1px solid #a7f3d0;
+            border-radius: 9999px;
+            color: #047857;
+            font-weight: 500;
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        .back-btn:hover { background-color: #ecfdf5; }
+
+        /* ── Hero Banner ── */
+        .page-hero {
+            background-color: #064e3b;
+            padding: 4rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(#ffffff 1px, transparent 1px);
+            background-size: 32px 32px;
+            opacity: 0.04;
+        }
+        .page-hero-inner { position: relative; z-index: 1; }
+        .page-hero-tag {
+            display: inline-block;
+            padding: 0.375rem 1rem;
+            border-radius: 9999px;
+            background-color: rgba(6,79,59,0.6);
+            border: 1px solid #047857;
+            color: #6ee7b7;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .page-hero h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+        @media (min-width: 768px) { .page-hero h1 { font-size: 2.75rem; } }
+        .page-hero p {
+            color: #a7f3d0;
+            font-size: 1rem;
+            max-width: 36rem;
+            margin: 0 auto;
+        }
+
+        /* ── Main Content ── */
+        .page-body {
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem 5rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+        @media (min-width: 1024px) {
+            .page-body { grid-template-columns: 300px 1fr; gap: 3rem; }
+        }
+
+        /* ── Sidebar / Profile Card ── */
+        .profile-card {
+            background-color: #ffffff;
+            border-radius: 1.25rem;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            align-self: start;
+        }
+        .profile-card-top {
+            background: linear-gradient(135deg, #064e3b, #047857);
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+        .profile-avatar {
+            width: 6rem;
+            height: 6rem;
+            border-radius: 9999px;
+            background-color: rgba(255,255,255,0.15);
+            border: 3px solid rgba(255,255,255,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+        .profile-avatar i { font-size: 3rem; color: #ffffff; }
+        .profile-name { font-size: 1.125rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; }
+        .profile-title { font-size: 0.8rem; color: #a7f3d0; font-weight: 500; }
+        .profile-card-body { padding: 1.5rem; }
+        .profile-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+        .profile-detail:last-child { border-bottom: none; }
+        .profile-detail i { font-size: 1.1rem; color: #059669; flex-shrink: 0; }
+        .profile-detail strong { display: block; font-size: 0.75rem; color: #9ca3af; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.1rem; }
+
+        /* ── Message Card ── */
+        .message-card {
+            background-color: #ffffff;
+            border-radius: 1.25rem;
+            border: 1px solid #e5e7eb;
+            padding: 2.5rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        }
+        @media (min-width: 768px) { .message-card { padding: 3rem; } }
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #ecfdf5;
+        }
+        .message-header-icon {
+            width: 3rem;
+            height: 3rem;
+            background-color: #d1fae5;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .message-header-icon i { font-size: 1.5rem; color: #047857; }
+        .message-header h2 { font-size: 1.5rem; font-weight: 700; color: #064e3b; }
+        .message-header p { font-size: 0.875rem; color: #6b7280; margin-top: 0.25rem; }
+
+        /* Large opening quote */
+        .opening-quote {
+            position: relative;
+            background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+            border-left: 4px solid #047857;
+            border-radius: 0 0.75rem 0.75rem 0;
+            padding: 1.5rem 1.5rem 1.5rem 2rem;
+            margin-bottom: 2rem;
+        }
+        .opening-quote i {
+            font-size: 3rem;
+            color: #d1fae5;
+            position: absolute;
+            top: 0.75rem;
+            right: 1rem;
+        }
+        .opening-quote p {
+            font-size: 1.125rem;
+            font-style: italic;
+            color: #064e3b;
+            font-weight: 500;
+            line-height: 1.75;
+            font-family: 'Merriweather', serif;
+        }
+
+        /* Message paragraphs */
+        .message-body p {
+            color: #374151;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+        .message-body p:last-child { margin-bottom: 0; }
+
+        /* Section dividers within message */
+        .msg-section-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #047857;
+            margin: 2rem 0 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .msg-section-title i { font-size: 1.1rem; }
+
+        /* Values list */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0 2rem;
+        }
+        @media (min-width: 640px) { .values-grid { grid-template-columns: repeat(3, 1fr); } }
+        .value-chip {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 0.875rem;
+            background-color: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #065f46;
+        }
+        .value-chip i { color: #059669; font-size: 1rem; }
+
+        /* Signature block */
+        .signature {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .sig-avatar {
+            width: 3.5rem;
+            height: 3.5rem;
+            background-color: #064e3b;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .sig-avatar i { font-size: 1.75rem; color: #6ee7b7; }
+        .sig-name { font-size: 1rem; font-weight: 700; color: #111827; }
+        .sig-role { font-size: 0.875rem; color: #6b7280; }
+        .sig-school { font-size: 0.8rem; color: #059669; font-weight: 500; margin-top: 0.125rem; }
+
+        /* ── Footer ── */
+        .page-footer {
+            background-color: #022c22;
+            color: #a7f3d0;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.875rem;
+        }
+        .page-footer a { color: #6ee7b7; text-decoration: none; }
+        .page-footer a:hover { color: #ffffff; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">
+                <div class="nav-logo"><i class="ph ph-plant"></i></div>
+                <div>
+                    <div class="nav-brand-name">Guru Nanak Girl's Inter College</div>
+                    <div class="nav-brand-sub">International School</div>
+                </div>
+            </a>
+            <a href="index.html" class="back-btn">
+                <i class="ph ph-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="page-hero">
+        <div class="page-hero-inner">
+            <span class="page-hero-tag">Leadership</span>
+            <h1>Principal's Message</h1>
+            <p>A heartfelt note from our leader, guiding the institution with vision, wisdom, and dedication.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="page-body">
+
+        <!-- Sidebar Profile -->
+        <aside>
+            <div class="profile-card">
+                <div class="profile-card-top">
+                    <div class="profile-avatar">
+                        <i class="ph ph-user"></i>
+                    </div>
+                    <div class="profile-name">Dr. Sunita Sharma</div>
+                    <div class="profile-title">Principal & Director</div>
+                </div>
+                <div class="profile-card-body">
+                    <div class="profile-detail">
+                        <i class="ph-fill ph-graduation-cap"></i>
+                        <div>
+                            <strong>Qualification</strong>
+                            Ph.D in Education, M.Ed
+                        </div>
+                    </div>
+                    <div class="profile-detail">
+                        <i class="ph-fill ph-briefcase"></i>
+                        <div>
+                            <strong>Experience</strong>
+                            28+ Years in Education
+                        </div>
+                    </div>
+                    <div class="profile-detail">
+                        <i class="ph-fill ph-calendar"></i>
+                        <div>
+                            <strong>At This School</strong>
+                            Since 2005
+                        </div>
+                    </div>
+                    <div class="profile-detail">
+                        <i class="ph-fill ph-trophy"></i>
+                        <div>
+                            <strong>Achievements</strong>
+                            Best Principal Award 2022
+                        </div>
+                    </div>
+                    <div class="profile-detail">
+                        <i class="ph-fill ph-envelope"></i>
+                        <div>
+                            <strong>Contact</strong>
+                            principal@verdantvalley.edu.in
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Message Content -->
+        <article class="message-card">
+            <div class="message-header">
+                <div class="message-header-icon">
+                    <i class="ph ph-chat-text"></i>
+                </div>
+                <div>
+                    <h2>A Message From the Principal</h2>
+                    <p>Verdant Valley International School &nbsp;·&nbsp; Academic Year 2024–25</p>
+                </div>
+            </div>
+
+            <!-- Opening Quote -->
+            <div class="opening-quote">
+                <i class="ph-fill ph-quotes"></i>
+                <p>"Education is not preparation for life; education is life itself. At Verdant Valley, we live this truth every single day."</p>
+            </div>
+
+            <div class="message-body">
+                <p>
+                    Dear Students, Parents, and Well-wishers,
+                </p>
+                <p>
+                    It is with immense pride and deep gratitude that I welcome you to Guru Nanak Girl's Inter College — an institution that has, for over two and a half decades, stood as a beacon of academic excellence, moral integrity, and holistic development in our community.
+                </p>
+                <p>
+                    When I look at the young minds walking through our gates each morning, I see not just students — I see future doctors, engineers, artists, leaders, and thinkers who will shape the destiny of our nation. It is a privilege and a responsibility that our entire faculty embraces with great seriousness and equal joy.
+                </p>
+
+                <h3 class="msg-section-title">
+                    <i class="ph ph-lightbulb"></i> Our Philosophy
+                </h3>
+                <p>
+                    We believe that true education goes far beyond textbooks and examinations. A child flourishes when they are nurtured in an environment that values curiosity, celebrates creativity, and instils a strong ethical foundation. Our curriculum is designed not merely to fill minds with information, but to ignite a lifelong love of learning.
+                </p>
+                <p>
+                    Rooted in the rich tradition of Indian values while fully embracing the demands of a globalised world, we prepare our students to be confident, compassionate, and culturally aware individuals. We take immense pride in our CBSE-affiliated academic programmes that strike the right balance between rigour and exploration.
+                </p>
+
+                <h3 class="msg-section-title">
+                    <i class="ph ph-star"></i> Core Values We Uphold
+                </h3>
+
+                <div class="values-grid">
+                    <div class="value-chip"><i class="ph-fill ph-check-circle"></i> Integrity</div>
+                    <div class="value-chip"><i class="ph-fill ph-check-circle"></i> Curiosity</div>
+                    <div class="value-chip"><i class="ph-fill ph-check-circle"></i> Resilience</div>
+                    <div class="value-chip"><i class="ph-fill ph-check-circle"></i> Empathy</div>
+                    <div class="value-chip"><i class="ph-fill ph-check-circle"></i> Excellence</div>
+                    <div class="value-chip"><i class="ph-fill ph-check-circle"></i> Service</div>
+                </div>
+
+                <h3 class="msg-section-title">
+                    <i class="ph ph-users"></i> A Partnership With Families
+                </h3>
+                <p>
+                    A school's success is deeply intertwined with the involvement and trust of the families it serves. We see parents not as external stakeholders but as essential partners in a child's educational journey. Open communication, regular parent-teacher interactions, and a shared vision for each child's growth form the cornerstone of our community.
+                </p>
+                <p>
+                    To our students: dare to dream big. Ask questions. Make mistakes and learn from them. Celebrate each other's successes and lift one another during difficult times. The character you build within these walls will be your greatest asset long after you have received your diplomas.
+                </p>
+
+                <h3 class="msg-section-title">
+                    <i class="ph ph-rocket-launch"></i> Looking Ahead
+                </h3>
+                <p>
+                    As we step into the academic year 2024–25, I am excited about the new initiatives we have planned — from state-of-the-art STEM labs and a revamped library to expanded sports facilities and a new mentorship programme connecting our senior students with industry leaders. Every addition is driven by one singular purpose: to give each child every possible opportunity to discover and realise their potential.
+                </p>
+                <p>
+                    I invite you to walk this journey with us. Together, we will nurture not just academic achievers, but responsible citizens and empathetic human beings who make the world a better place.
+                </p>
+                <p>
+                    With warmth and best wishes,
+                </p>
+
+                <!-- Signature -->
+                <div class="signature">
+                    <div class="sig-avatar">
+                        <i class="ph ph-user"></i>
+                    </div>
+                    <div>
+                        <div class="sig-name">Dr. Sunita Sharma</div>
+                        <div class="sig-role">Principal &amp; Director</div>
+                        <div class="sig-school">Guru Nanak Girl's Inter College</div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        <p>© 2024 Verdant Valley International School. All Rights Reserved. &nbsp;·&nbsp; <a href="index.html">Return to Home</a></p>
+    </footer>
+
+</body>
+</html>
